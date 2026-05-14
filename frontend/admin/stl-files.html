@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    STL Files | Print#3D Admin
+  </title>
+
+  <!-- Fonts -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link
+    rel="stylesheet"
+    href="./css/admin.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =====================================
+       ADMIN LAYOUT
+  ====================================== -->
+
+  <div class="admin-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="sidebar-logo">
+
+        <h2>
+          Print#3D
+        </h2>
+
+        <p>
+          Manufacturing OS
+        </p>
+
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+
+        <a
+          href="./index.html"
+          class="nav-item"
+        >
+          📊 Dashboard
+        </a>
+
+        <a
+          href="./orders.html"
+          class="nav-item"
+        >
+          📦 Orders
+        </a>
+
+        <a
+          href="./queue.html"
+          class="nav-item"
+        >
+          🖨️ Production Queue
+        </a>
+
+        <a
+          href="./stl-files.html"
+          class="nav-item active"
+        >
+          🧩 STL Files
+        </a>
+
+        <a
+          href="./customers.html"
+          class="nav-item"
+        >
+          👤 Customers
+        </a>
+
+        <a
+          href="./analytics.html"
+          class="nav-item"
+        >
+          📈 Analytics
+        </a>
+
+        <a
+          href="./settings.html"
+          class="nav-item"
+        >
+          ⚙️ Settings
+        </a>
+
+      </nav>
+
+      <!-- Bottom -->
+      <div class="sidebar-bottom">
+
+        <div class="admin-user">
+
+          <div class="avatar">
+            A
+          </div>
+
+          <div>
+
+            <h4>
+              Admin
+            </h4>
+
+            <p>
+              Production Manager
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+      <!-- =====================================
+           TOPBAR
+      ====================================== -->
+
+      <header class="topbar">
+
+        <div>
+
+          <h1>
+            STL File Management
+          </h1>
+
+          <p>
+            Manage uploaded STL models, previews, and manufacturing assets
+          </p>
+
+        </div>
+
+        <div class="topbar-actions">
+
+          <button class="secondary-btn">
+            Export Files
+          </button>
+
+          <button class="primary-btn">
+            + Upload STL
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- =====================================
+           STL OVERVIEW CARDS
+      ====================================== -->
+
+      <section class="kpi-grid">
+
+        <!-- Total Files -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Total STL Files
+            </p>
+
+            <h2>
+              248
+            </h2>
+
+            <span class="kpi-growth positive">
+              +12 uploaded today
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            🧩
+          </div>
+
+        </div>
+
+        <!-- Pending Review -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Pending Review
+            </p>
+
+            <h2>
+              14
+            </h2>
+
+            <span class="kpi-growth">
+              Awaiting validation
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            ⚠️
+          </div>
+
+        </div>
+
+        <!-- Approved -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Approved Models
+            </p>
+
+            <h2>
+              201
+            </h2>
+
+            <span class="kpi-growth positive">
+              Ready for production
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            ✅
+          </div>
+
+        </div>
+
+        <!-- Storage -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Storage Used
+            </p>
+
+            <h2>
+              12.4 GB
+            </h2>
+
+            <span class="kpi-growth">
+              Secure local storage
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            💾
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           FILTER BAR
+      ====================================== -->
+
+      <section class="dashboard-card">
+
+        <div class="filters-grid">
+
+          <!-- Search -->
+          <input
+            type="text"
+            placeholder="Search STL files, customers, order IDs..."
+          >
+
+          <!-- Status -->
+          <select>
+
+            <option>
+              All File Status
+            </option>
+
+            <option>
+              Pending Review
+            </option>
+
+            <option>
+              Approved
+            </option>
+
+            <option>
+              Rejected
+            </option>
+
+          </select>
+
+          <!-- Material -->
+          <select>
+
+            <option>
+              All Materials
+            </option>
+
+            <option>
+              PLA
+            </option>
+
+            <option>
+              PLA+
+            </option>
+
+            <option>
+              PETG
+            </option>
+
+            <option>
+              ABS
+            </option>
+
+            <option>
+              TPU
+            </option>
+
+          </select>
+
+          <!-- Sort -->
+          <select>
+
+            <option>
+              Latest Uploads
+            </option>
+
+            <option>
+              Largest File
+            </option>
+
+            <option>
+              Smallest File
+            </option>
+
+            <option>
+              Oldest Uploads
+            </option>
+
+          </select>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           STL FILE GRID
+      ====================================== -->
+
+      <section class="stl-grid">
+
+        <!-- =====================================
+             STL CARD
+        ====================================== -->
+
+        <div class="dashboard-card stl-card">
+
+          <!-- Preview -->
+          <div class="stl-preview">
+
+            <div class="preview-placeholder">
+
+              STL Preview
+
+            </div>
+
+          </div>
+
+          <!-- File Info -->
+          <div class="stl-info">
+
+            <div class="stl-top">
+
+              <div>
+
+                <h3>
+                  gear-housing-v2.stl
+                </h3>
+
+                <p>
+                  Order #P3D-1042
+                </p>
+
+              </div>
+
+              <span class="badge completed">
+                Approved
+              </span>
+
+            </div>
+
+            <!-- Metadata -->
+            <div class="stl-meta">
+
+              <div class="meta-row">
+
+                <span>
+                  File Size
+                </span>
+
+                <strong>
+                  18.2 MB
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Dimensions
+                </span>
+
+                <strong>
+                  120 × 65 × 40 mm
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Material
+                </span>
+
+                <strong>
+                  PLA+
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Uploaded By
+                </span>
+
+                <strong>
+                  Arjun Menon
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Upload Date
+                </span>
+
+                <strong>
+                  May 12, 2026
+                </strong>
+
+              </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="stl-actions">
+
+              <button class="table-btn">
+                Preview
+              </button>
+
+              <button class="table-btn">
+                Download
+              </button>
+
+              <button class="table-btn">
+                Open Order
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =====================================
+             STL CARD
+        ====================================== -->
+
+        <div class="dashboard-card stl-card">
+
+          <!-- Preview -->
+          <div class="stl-preview">
+
+            <div class="preview-placeholder">
+
+              STL Preview
+
+            </div>
+
+          </div>
+
+          <!-- File Info -->
+          <div class="stl-info">
+
+            <div class="stl-top">
+
+              <div>
+
+                <h3>
+                  industrial-bracket.stl
+                </h3>
+
+                <p>
+                  Order #P3D-1043
+                </p>
+
+              </div>
+
+              <span class="badge pending">
+                Pending Review
+              </span>
+
+            </div>
+
+            <!-- Metadata -->
+            <div class="stl-meta">
+
+              <div class="meta-row">
+
+                <span>
+                  File Size
+                </span>
+
+                <strong>
+                  24.7 MB
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Dimensions
+                </span>
+
+                <strong>
+                  220 × 120 × 70 mm
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Material
+                </span>
+
+                <strong>
+                  PETG
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Uploaded By
+                </span>
+
+                <strong>
+                  Rahul Nair
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Upload Date
+                </span>
+
+                <strong>
+                  May 11, 2026
+                </strong>
+
+              </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="stl-actions">
+
+              <button class="table-btn">
+                Preview
+              </button>
+
+              <button class="table-btn">
+                Download
+              </button>
+
+              <button class="table-btn">
+                Validate
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =====================================
+             STL CARD
+        ====================================== -->
+
+        <div class="dashboard-card stl-card">
+
+          <!-- Preview -->
+          <div class="stl-preview">
+
+            <div class="preview-placeholder">
+
+              STL Preview
+
+            </div>
+
+          </div>
+
+          <!-- File Info -->
+          <div class="stl-info">
+
+            <div class="stl-top">
+
+              <div>
+
+                <h3>
+                  drone-mount.stl
+                </h3>
+
+                <p>
+                  Order #P3D-1044
+                </p>
+
+              </div>
+
+              <span class="badge completed">
+                Approved
+              </span>
+
+            </div>
+
+            <!-- Metadata -->
+            <div class="stl-meta">
+
+              <div class="meta-row">
+
+                <span>
+                  File Size
+                </span>
+
+                <strong>
+                  8.6 MB
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Dimensions
+                </span>
+
+                <strong>
+                  95 × 48 × 30 mm
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Material
+                </span>
+
+                <strong>
+                  ABS
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Uploaded By
+                </span>
+
+                <strong>
+                  Vivek Joseph
+                </strong>
+
+              </div>
+
+              <div class="meta-row">
+
+                <span>
+                  Upload Date
+                </span>
+
+                <strong>
+                  May 10, 2026
+                </strong>
+
+              </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="stl-actions">
+
+              <button class="table-btn">
+                Preview
+              </button>
+
+              <button class="table-btn">
+                Download
+              </button>
+
+              <button class="table-btn">
+                Open Order
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =====================================
+       SCRIPTS
+  ====================================== -->
+
+  <script src="./js/stl-files.js"></script>
+
+</body>
+
+</html>

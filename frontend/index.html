@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print#3D</title>
+  <link rel="stylesheet" href="./styles.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    
+    <div class="logo">
+      <span class="logo-icon">⬢</span>
+      <span class="logo-text">Print#3D</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#process" class="nav-link">Book Online</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <div class="profile">A</div>
+      <button class="cart" onclick="goToCart()">
+  🛍️    <span class="cart-count">0</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-container">
+    <h1 class="hero-title">
+      Engineered <br />
+      Precision. Custom <br />
+      Parts Delivered.
+    </h1>
+
+    <p class="hero-subtitle">
+      Choose your filament, select your color, and upload your model.
+      Experience the future of additive manufacturing with Print#3D's
+      high-precision 3D printing solutions.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="./custom.html" class="btn primary get-started-btn">
+    Get Started <span>→</span>
+    </a>
+      <a href="#options" class="btn outline">Explore Options</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="./source/gear.png" alt="3D Printed Gear">
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONS -->
+<section id="options" class="options">
+  <div class="options-container">
+
+    <h2 class="options-title">Our Options</h2>
+    <p class="options-subtitle">
+      Choose your filament type, color, and quality to ensure your 3D printed parts meet the highest technical standards.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="./source/Red-Budget-PLA-Filament-1.75mm_-1kg-3D-Printing-Canada-136487025.webp">
+        <h3>PLA Standard</h3>
+        <p>Biodegradable and easy to print.</p>
+      </div>
+
+      <div class="card">
+        <img src="./source/PETG-Pure-White.jpg">
+        <h3>PETG Premium</h3>
+        <p>Durable and weather-resistant.</p>
+      </div>
+
+      <div class="card">
+        <img src="./source/TPU-Traffic-Red-3D-Printing-Filaments-Spool.jpg">
+        <h3>TPU Flexible</h3>
+        <p>Elastic and flexible material.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <p>SUMMER SALE - 20% OFF ALL PLA • QUICK TURNAROUND</p>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="process-container">
+    <div class="steps">
+
+      <div class="step">
+        <span class="step-number">01</span>
+        <h3>Upload Your Model</h3>
+        <p>Upload your 3D file securely.</p>
+      </div>
+
+      <div class="step">
+        <span class="step-number">02</span>
+        <h3>Customize Options</h3>
+        <p>Select material and quality.</p>
+      </div>
+
+      <div class="step">
+        <span class="step-number">03</span>
+        <h3>Quick Delivery</h3>
+        <p>Fast and reliable shipping.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL -->
+<section class="visual-break">
+  <div class="overlay">
+    <h2>Precision in Every Layer</h2>
+    <p>From concept to creation</p>
+  </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-container">
+
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p><strong>Location:</strong> Tech Plaza Center</p>
+      <p><strong>Email:</strong> support@print3d.com</p>
+      <p><strong>Phone:</strong> +1 (555) 3D-PRINT</p>
+    </div>
+
+    <div class="contact-form">
+      <form>
+
+        <div class="row">
+          <input type="text" placeholder="First Name *" required>
+          <input type="text" placeholder="Last Name *" required>
+        </div>
+
+        <input type="email" placeholder="Email Address *" required>
+
+        <textarea placeholder="Tell us more about your 3D printing project..." required></textarea>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <span class="logo-icon">⬢</span>
+      <span>Print#3D</span>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 Print#3D. All rights reserved.
+    </div>
+
+    <div class="footer-socials">
+      <a href="#" class="social">f</a>
+      <a href="#" class="social">📸</a>
+      <a href="#" class="social">▶</a>
+      <a href="#" class="social">X</a>
+      <a href="#" class="social">in</a>
+      <a href="#" class="social">🎵</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ACTIVE NAV SCRIPT -->
+<script>
+const links = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  document.querySelectorAll("section").forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+</script>
+<script src="./script.js"></script>
+</body>
+</html>

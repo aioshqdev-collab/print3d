@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Custom Order | Print#3D</title>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./custom.css">
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+</head>
+
+<body>
+
+  <section class="custom-page">
+
+    <h2 class="custom-title">
+      Create Your Custom Print
+    </h2>
+
+    <form id="custom-form">
+
+      <!-- =========================
+           STL Upload
+      ========================== -->
+
+      <div class="form-group">
+
+        <label for="model">
+          Upload 3D Model
+        </label>
+
+        <input
+          type="file"
+          id="model"
+          accept=".stl"
+          required
+        >
+
+      </div>
+
+      <!-- =========================
+           STL Viewer Section
+      ========================== -->
+
+      <section class="stl-section">
+
+        <div class="viewer-layout">
+
+          <!-- 3D Viewer -->
+          <div id="viewer-container">
+
+            <div id="loading">
+              Loading STL...
+            </div>
+
+          </div>
+
+          <!-- Sidebar -->
+          <div class="sidebar">
+
+            <h2>Model Info</h2>
+
+            <div class="info-row">
+              <span>Width</span>
+              <span id="widthValue">0 mm</span>
+            </div>
+
+            <div class="info-row">
+              <span>Height</span>
+              <span id="heightValue">0 mm</span>
+            </div>
+
+            <div class="info-row">
+              <span>Depth</span>
+              <span id="depthValue">0 mm</span>
+            </div>
+
+            <div class="info-row">
+              <span>Triangles</span>
+              <span id="triangleValue">0</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           Filament
+      ========================== -->
+
+      <div class="form-group">
+
+        <label for="filament">
+          Filament Type
+        </label>
+
+        <select id="filament">
+
+          <option value="PLA">
+            PLA
+          </option>
+
+          <option value="PETG">
+            PETG
+          </option>
+
+          <option value="TPU">
+            TPU
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- =========================
+           Color
+      ========================== -->
+
+      <div class="form-group">
+
+        <label for="color">
+          Color
+        </label>
+
+        <select id="color">
+
+          <option value="Red">
+            Red
+          </option>
+
+          <option value="Black">
+            Black
+          </option>
+
+          <option value="White">
+            White
+          </option>
+
+          <option value="Blue">
+            Blue
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- =========================
+           Size
+      ========================== -->
+
+      <div class="form-group">
+
+        <label for="size">
+          Size
+        </label>
+
+        <select id="size">
+
+          <option value="Small">
+            Small
+          </option>
+
+          <option value="Medium">
+            Medium
+          </option>
+
+          <option value="Large">
+            Large
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- =========================
+           Quick Print
+      ========================== -->
+
+      <div class="checkbox-group">
+
+        <input
+          type="checkbox"
+          id="quick"
+        >
+
+        <label for="quick">
+          Quick Print (Low Quality)
+        </label>
+
+      </div>
+
+      <!-- =========================
+           Pricing
+      ========================== -->
+
+      <div class="summary-box">
+
+        <h3>
+          Estimated Price:
+          ₹<span id="price">100</span>
+        </h3>
+
+      </div>
+
+      <!-- =========================
+           Submit
+      ========================== -->
+
+      <button
+      type="button"
+      id="customCheckoutBtn"
+      >
+        Continue to Checkout →
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- STL Viewer -->
+  <script
+    type="module"
+    src="./viewer/viewer.js"
+  ></script>
+
+  <!-- Custom Logic -->
+  <script src="./custom.js"></script>
+
+</body>
+
+</html>

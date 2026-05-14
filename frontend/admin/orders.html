@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Orders | Print#3D Admin
+  </title>
+
+  <!-- Fonts -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link
+    rel="stylesheet"
+    href="./css/admin.css"
+    
+  >
+  <link
+  rel="stylesheet"
+  href="./css/orders.css"
+/>
+
+</head>
+
+<body>
+
+  <!-- =====================================
+       ADMIN LAYOUT
+  ====================================== -->
+
+  <div class="admin-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="sidebar-logo">
+
+        <h2>
+          Print#3D
+        </h2>
+
+        <p>
+          Manufacturing OS
+        </p>
+
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+
+        <a
+          href="./index.html"
+          class="nav-item"
+        >
+          📊 Dashboard
+        </a>
+
+        <a
+          href="./orders.html"
+          class="nav-item active"
+        >
+          📦 Orders
+        </a>
+
+        <a
+          href="./queue.html"
+          class="nav-item"
+        >
+          🖨️ Production Queue
+        </a>
+
+        <a
+          href="./stl-files.html"
+          class="nav-item"
+        >
+          🧩 STL Files
+        </a>
+
+        <a
+          href="./customers.html"
+          class="nav-item"
+        >
+          👤 Customers
+        </a>
+
+        <a
+          href="./analytics.html"
+          class="nav-item"
+        >
+          📈 Analytics
+        </a>
+
+        <a
+          href="./settings.html"
+          class="nav-item"
+        >
+          ⚙️ Settings
+        </a>
+
+      </nav>
+
+      <!-- Bottom -->
+      <div class="sidebar-bottom">
+
+        <div class="admin-user">
+
+          <div class="avatar">
+            A
+          </div>
+
+          <div>
+
+            <h4>
+              Admin
+            </h4>
+
+            <p>
+              Production Manager
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+      <!-- =====================================
+           TOPBAR
+      ====================================== -->
+
+      <header class="topbar">
+
+        <div>
+
+          <h1>
+            Orders Management
+          </h1>
+
+          <p>
+            Manage custom manufacturing orders and production workflow
+          </p>
+
+        </div>
+
+        <div class="topbar-actions">
+
+          <button class="secondary-btn">
+            Export CSV
+          </button>
+
+          <button class="primary-btn">
+            + Create Order
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- =====================================
+           FILTER BAR
+      ====================================== -->
+
+      <section class="dashboard-card">
+
+        <div class="filters-grid">
+
+          <!-- Search -->
+          <input
+            type="text"
+            placeholder="Search orders, customers, materials..."
+          >
+
+          <!-- Production Status -->
+          <select>
+
+            <option>
+              All Production Status
+            </option>
+
+            <option>
+              Pending
+            </option>
+
+            <option>
+              Processing
+            </option>
+
+            <option>
+              Queued
+            </option>
+
+            <option>
+              Printing
+            </option>
+
+            <option>
+              Completed
+            </option>
+
+            <option>
+              Shipped
+            </option>
+
+            <option>
+              Cancelled
+            </option>
+
+          </select>
+
+          <!-- Payment Status -->
+          <select>
+
+            <option>
+              All Payment Status
+            </option>
+
+            <option>
+              Paid
+            </option>
+
+            <option>
+              Pending
+            </option>
+
+            <option>
+              Failed
+            </option>
+
+          </select>
+
+          <!-- Material -->
+          <select>
+
+            <option>
+              All Materials
+            </option>
+
+            <option>
+              PLA
+            </option>
+
+            <option>
+              PLA+
+            </option>
+
+            <option>
+              PETG
+            </option>
+
+            <option>
+              ABS
+            </option>
+
+            <option>
+              TPU
+            </option>
+
+          </select>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           ORDERS TABLE CARD
+      ====================================== -->
+
+      <section class="dashboard-card orders-card">
+
+        <!-- =====================================
+             TABLE HEADER
+        ====================================== -->
+
+        <div class="card-header">
+
+          <h3>
+            Manufacturing Orders
+          </h3>
+
+          <p class="muted-text">
+            Showing 24 active orders
+          </p>
+
+        </div>
+
+        <!-- =====================================
+             TABLE
+        ====================================== -->
+
+        <div class="orders-table-wrapper">
+
+          <table class="orders-table">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  Order ID
+                </th>
+
+                <th>
+                  Customer
+                </th>
+
+                <th>
+                  Material
+                </th>
+
+                <th>
+                  Color
+                </th>
+
+                <th>
+                  Dimensions
+                </th>
+
+                <th>
+                  Payment
+                </th>
+
+                <th>
+                  Production
+                </th>
+
+                <th>
+                  Printer
+                </th>
+
+                <th>
+                  Amount
+                </th>
+
+                <th>
+                  Actions
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="ordersTableBody">
+
+              <!-- =====================================
+                   ORDER ROW
+              ====================================== -->
+
+              <tr>
+
+                <td>
+
+                  <strong>
+                    #P3D-1042
+                  </strong>
+
+                </td>
+
+                <td>
+
+                  <div class="customer-cell">
+
+                    <strong>
+                      Arjun Menon
+                    </strong>
+
+                    <small>
+                      arjun@example.com
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <td>
+                  PLA+
+                </td>
+
+                <td>
+
+                  <div class="color-cell">
+
+                    <span
+                      class="color-dot"
+                      style="background:black;"
+                    ></span>
+
+                    Matte Black
+
+                  </div>
+
+                </td>
+
+                <td>
+                  120 × 65 × 40 mm
+                </td>
+
+                <td>
+
+                  <span class="badge paid">
+                    Paid
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <span class="badge printing">
+                    Printing
+                  </span>
+
+                </td>
+
+                <td>
+                  Bambu X1C
+                </td>
+
+                <td>
+                  ₹2,450
+                </td>
+
+                <td>
+
+                  <div class="table-actions">
+
+                    <a
+                      href="./order-detail.html"
+                      class="table-btn"
+                    >
+                      View
+                    </a>
+
+                    <button class="table-btn">
+                      STL
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+              <!-- =====================================
+                   ORDER ROW
+              ====================================== -->
+
+              <tr>
+
+                <td>
+
+                  <strong>
+                    #P3D-1043
+                  </strong>
+
+                </td>
+
+                <td>
+
+                  <div class="customer-cell">
+
+                    <strong>
+                      Rahul Nair
+                    </strong>
+
+                    <small>
+                      rahul@example.com
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <td>
+                  PETG
+                </td>
+
+                <td>
+
+                  <div class="color-cell">
+
+                    <span
+                      class="color-dot"
+                      style="background:#d1d5db;"
+                    ></span>
+
+                    White
+
+                  </div>
+
+                </td>
+
+                <td>
+                  220 × 120 × 70 mm
+                </td>
+
+                <td>
+
+                  <span class="badge paid">
+                    Paid
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <span class="badge pending">
+                    Pending
+                  </span>
+
+                </td>
+
+                <td>
+                  —
+                </td>
+
+                <td>
+                  ₹4,200
+                </td>
+
+                <td>
+
+                  <div class="table-actions">
+
+                    <a
+                      href="./order-detail.html"
+                      class="table-btn"
+                    >
+                      View
+                    </a>
+
+                    <button class="table-btn">
+                      STL
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+              <!-- =====================================
+                   ORDER ROW
+              ====================================== -->
+
+              <tr>
+
+                <td>
+
+                  <strong>
+                    #P3D-1044
+                  </strong>
+
+                </td>
+
+                <td>
+
+                  <div class="customer-cell">
+
+                    <strong>
+                      Vivek Joseph
+                    </strong>
+
+                    <small>
+                      vivek@example.com
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <td>
+                  ABS
+                </td>
+
+                <td>
+
+                  <div class="color-cell">
+
+                    <span
+                      class="color-dot"
+                      style="background:#2563eb;"
+                    ></span>
+
+                    Blue
+
+                  </div>
+
+                </td>
+
+                <td>
+                  95 × 48 × 30 mm
+                </td>
+
+                <td>
+
+                  <span class="badge paid">
+                    Paid
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <span class="badge completed">
+                    Completed
+                  </span>
+
+                </td>
+
+                <td>
+                  K1 Max
+                </td>
+
+                <td>
+                  ₹1,850
+                </td>
+
+                <td>
+
+                  <div class="table-actions">
+
+                    <a
+                      href="./order-detail.html"
+                      class="table-btn"
+                    >
+                      View
+                    </a>
+
+                    <button class="table-btn">
+                      STL
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           PAGINATION
+      ====================================== -->
+
+      <section class="pagination-section">
+
+        <button class="secondary-btn">
+          Previous
+        </button>
+
+        <div class="pagination-numbers">
+
+          <button class="page-btn active">
+            1
+          </button>
+
+          <button class="page-btn">
+            2
+          </button>
+
+          <button class="page-btn">
+            3
+          </button>
+
+        </div>
+
+        <button class="secondary-btn">
+          Next
+        </button>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =====================================
+       SCRIPTS
+  ====================================== -->
+
+  <script src="./js/orders.js"></script>
+
+</body>
+
+</html>

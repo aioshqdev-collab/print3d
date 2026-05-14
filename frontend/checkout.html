@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Checkout | Print#3D</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+
+    .checkout {
+      max-width: 1000px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    .checkout h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      background: #11161c;
+      border: none;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .summary {
+      margin-top: 30px;
+      background: #11161c;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .pay-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 16px;
+      background: #f5b21a;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .error {
+      color: #ff4d4d;
+      font-size: 13px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<section class="checkout">
+
+  <h2>Checkout</h2>
+
+
+
+  <!-- ==========================
+       CUSTOMER FORM
+  ========================== -->
+  <div>
+
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Full Name" required>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="phone" placeholder="Phone Number" required>
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="form-group">
+      <textarea id="address" placeholder="Full Address" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="pincode" placeholder="Pincode" required>
+
+      <div class="error" id="pin-error"></div>
+    </div>
+
+    <div
+      id="delivery-estimate"
+      style="
+        margin-top:10px;
+        color:#16a34a;
+        font-weight:600;
+      "
+    ></div>
+
+  </div>
+
+
+
+  <!-- ==========================
+       ORDER SUMMARY
+  ========================== -->
+  <div class="summary">
+
+    <h3>Order Summary</h3>
+
+    <div id="order-items"></div>
+
+    <h3 id="total"></h3>
+
+  </div>
+
+
+  <div id="delivery-estimate"></div>
+
+
+
+
+  <button class="pay-btn" onclick="validateAndPay()">
+    Proceed to Payment
+  </button>
+
+
+</section>
+
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+/* ==========================
+   NORMAL CART
+========================== */
+
+let cart =
+  JSON.parse(
+    localStorage.getItem("cart")
+  ) || [];
+
+/* ==========================
+   CUSTOM ORDER
+========================== */
+
+const customOrder =
+  JSON.parse(
+    localStorage.getItem(
+      "latestCustomOrder"
+    )
+  );
+
+console.log(
+  "Loaded Custom Order:",
+  customOrder
+);
+
+/* ==========================
+   Inject Custom Order
+========================== */
+
+if (
+  customOrder &&
+  customOrder.customOrder
+) {
+
+  cart.push({
+
+    custom: true,
+
+    name: "Custom 3D Print",
+
+    quantity:
+      customOrder.customOrder.quantity || 1,
+
+    price:
+      customOrder.customOrder.price || 0,
+
+    details: {
+
+      modelName:
+        customOrder.customOrder
+          .originalFileName,
+
+      filament:
+        customOrder.customOrder
+          .material,
+
+      size:
+        customOrder.customOrder
+          .dimensions
+
+          ?
+
+          `${customOrder.customOrder.dimensions.width} x
+           ${customOrder.customOrder.dimensions.height} x
+           ${customOrder.customOrder.dimensions.depth} mm`
+
+          :
+
+          "N/A"
+    },
+
+    /* =====================================
+       IMPORTANT:
+       PRESERVE FULL STL DATA
+    ===================================== */
+
+    customOrder:
+      customOrder.customOrder
+  });
+}
+
+
+// ==========================
+// RENDER SUMMARY
+// ==========================
+function renderSummary() {
+
+  const container =
+    document.getElementById("order-items");
+
+  let total = 0;
+
+  container.innerHTML = "";
+
+
+
+  if (cart.length === 0) {
+
+    container.innerHTML =
+      "<p>Your cart is empty</p>";
+
+    return;
+  }
+
+
+
+  cart.forEach(item => {
+
+    let itemTotal =
+      item.price * item.quantity;
+
+    total += itemTotal;
+
+
+
+    // CUSTOM ITEM
+    if (item.custom) {
+
+      container.innerHTML += `
+        <div style="margin-bottom:10px;">
+
+          <strong>Custom Print</strong><br>
+
+          File: ${item.details.modelName}<br>
+
+          Material: ${item.details.filament}<br>
+
+          Size: ${item.details.size}<br>
+
+          Qty: ${item.quantity}<br>
+
+          ₹${itemTotal}
+
+        </div>
+      `;
+
+    } else {
+
+      // NORMAL PRODUCT
+      container.innerHTML += `
+        <div style="margin-bottom:10px;">
+
+          ${item.name}
+          x ${item.quantity}
+
+          - ₹${itemTotal}
+
+        </div>
+      `;
+    }
+  });
+
+
+
+  document.getElementById("total")
+    .innerText = "Total: ₹" + total;
+
+
+
+  window.finalAmount = total;
+}
+
+
+
+
+// ==========================
+// BLOCKED PINCODES
+// ==========================
+const blockedPincodes = [
+
+  "685509",
+
+  "670704",
+
+  "679334"
+];
+
+// ==========================
+// PINCODE VALIDATION
+// ==========================
+function validatePincode(pin) {
+
+  return /^(67\d{4}|68\d{4}|69\d{4})$/
+    .test(pin);
+}
+
+
+
+
+// ==========================
+// LIVE DELIVERY ESTIMATE
+// ==========================
+async function updateDeliveryEstimate() {
+
+  const pin =
+    document.getElementById("pincode").value;
+
+  const etaDiv =
+    document.getElementById("delivery-estimate");
+
+  // Empty pincode
+  if (!pin || pin.length !== 6) {
+
+    etaDiv.innerHTML = "";
+    return;
+  }
+
+  try {
+
+    const res = await fetch(
+      "http://localhost:5000/api/payment/shipping/" + pin
+    );
+
+    const data = await res.json();
+
+    if (!data.success) {
+
+      etaDiv.innerHTML =
+        `<span style="color:red;">
+          ${data.message}
+        </span>`;
+
+      return;
+    }
+
+    etaDiv.innerHTML = `
+      🚚 Delivery Estimate:
+      <strong>${data.shippingInfo.eta}</strong>
+      <br>
+      Shipping Charge:
+      ₹${data.shippingInfo.shipping}
+    `;
+
+  } catch (err) {
+
+    console.log(err);
+
+    etaDiv.innerHTML =
+      `<span style="color:red;">
+        Failed to calculate delivery
+      </span>`;
+  }
+}
+
+
+
+
+// ==========================
+// VALIDATE + PAY
+// ==========================
+function validateAndPay() {
+
+  const pin =
+    document.getElementById("pincode").value;
+
+  const error =
+    document.getElementById("pin-error");
+
+  // Kerala validation
+  if (!validatePincode(pin)) {
+
+    error.innerText =
+      "Currently delivery is available only in Kerala.";
+
+    return;
+  }
+
+  // Remote location blocking
+  if (blockedPincodes.includes(pin)) {
+
+    error.innerText =
+      "Delivery unavailable in this location.";
+
+    return;
+  }
+
+  error.innerText = "";
+
+  startPayment();
+}
+
+
+
+// ==========================
+// START PAYMENT
+// ==========================
+async function startPayment() {
+
+  try {
+
+    console.log("Starting payment...");
+
+    const customer = {
+
+      name:
+        document.getElementById("name").value,
+
+      phone:
+        document.getElementById("phone").value,
+
+      email:
+        document.getElementById("email").value,
+
+      address:
+        document.getElementById("address").value,
+
+      pincode:
+        document.getElementById("pincode").value,
+    };
+
+
+
+    // ==========================
+    // CREATE ORDER
+    // ==========================
+    const res = await fetch(
+      "http://localhost:5000/api/payment/create-order",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+          amount: window.finalAmount,
+
+          customer,
+
+          items: cart
+        })
+      }
+    );
+
+
+
+    const data = await res.json();
+
+    console.log("Create Order Response:", data);
+
+
+
+    // ==========================
+    // HANDLE SERVER ERRORS
+    // ==========================
+    if (!data.success) {
+
+      alert(data.message);
+
+      return;
+    }
+
+
+
+    // ==========================
+    // SHOW DELIVERY ESTIMATE
+    // ==========================
+    const etaDiv =
+      document.getElementById(
+        "delivery-estimate"
+      );
+
+    if (
+      etaDiv &&
+      data.shippingInfo
+    ) {
+
+      etaDiv.innerHTML = `
+        <strong>Estimated Delivery:</strong>
+        ${data.shippingInfo.eta}
+      `;
+    }
+
+
+
+    const order = data.order;
+
+
+
+    // ==========================
+    // RAZORPAY OPTIONS
+    // ==========================
+    const options = {
+
+      key: "rzp_test_SmNcF3SDzUvFik",
+
+      amount: order.amount,
+
+      currency: "INR",
+
+      order_id: order.id,
+
+      name: "Print#3D",
+
+      description:
+        "3D Printing Order",
+
+
+
+      prefill: {
+
+        name: customer.name,
+
+        email: customer.email,
+
+        contact: customer.phone,
+      },
+
+
+
+      // ==========================
+      // PAYMENT SUCCESS
+      // ==========================
+      handler: async function (
+        response
+      ) {
+
+        console.log(
+          "PAYMENT SUCCESS RESPONSE:",
+          response
+        );
+
+        try {
+
+          const verifyRes =
+            await fetch(
+              "http://localhost:5000/api/payment/verify",
+              {
+
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body: JSON.stringify({
+
+                  razorpay_order_id:
+                    response.razorpay_order_id,
+
+                  razorpay_payment_id:
+                    response.razorpay_payment_id,
+
+                  razorpay_signature:
+                    response.razorpay_signature,
+
+                  customer,
+
+                  items: cart,
+
+                  totalAmount:
+                    window.finalAmount,
+
+                  shippingInfo:
+                    data.shippingInfo
+                })
+              }
+            );
+
+
+
+          const verifyData =
+            await verifyRes.json();
+
+
+
+          if (
+            verifyData.success
+          ) {
+
+            // CLEAR CART
+            localStorage.removeItem(
+              "cart"
+            );
+
+            localStorage.removeItem(
+              "latestCustomOrder"
+            );
+
+
+
+            // SUCCESS PAGE
+            window.location.href =
+              "success.html?order=" +
+              verifyData.orderId;
+
+          } else {
+
+            alert(
+              "Payment verification failed"
+            );
+          }
+
+        } catch (err) {
+
+          console.log(err);
+
+          alert(
+            "Verification failed"
+          );
+        }
+      }
+    };
+
+
+
+    // ==========================
+    // OPEN RAZORPAY
+    // ==========================
+    const rzp =
+      new Razorpay(options);
+
+
+
+    // ==========================
+    // PAYMENT FAILED
+    // ==========================
+    rzp.on(
+      "payment.failed",
+      function (response) {
+
+        console.log(
+          "PAYMENT FAILED"
+        );
+
+        console.log(response);
+
+        alert(
+          response.error.description ||
+          "Payment Failed"
+        );
+      }
+    );
+
+
+
+    rzp.open();
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert(
+      "Payment failed to start"
+    );
+  }
+}
+
+document
+  .getElementById("pincode")
+  .addEventListener(
+    "input",
+    updateDeliveryEstimate
+  );
+
+
+
+// INIT
+renderSummary();
+
+</script>
+
+</body>
+</html>

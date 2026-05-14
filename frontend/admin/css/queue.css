@@ -1,0 +1,564 @@
+/* =========================================
+   QUEUE.CSS
+   Production Queue Styles
+========================================= */
+
+
+/* =========================================
+   PRINTER GRID
+========================================= */
+
+.printer-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(340px, 1fr));
+
+  gap: 24px;
+
+  margin-top: 30px;
+}
+
+
+/* =========================================
+   PRINTER CARD
+========================================= */
+
+.printer-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition: 0.25s ease;
+}
+
+
+.printer-card:hover {
+
+  transform: translateY(-3px);
+
+  border-color: rgba(79,140,255,0.22);
+}
+
+
+/* =========================================
+   PRINTER HEADER
+========================================= */
+
+.printer-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+
+.printer-header h3 {
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  margin-bottom: 6px;
+}
+
+
+.printer-header p {
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   CURRENT ORDER
+========================================= */
+
+.printer-order {
+
+  padding: 16px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.03);
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  margin-bottom: 24px;
+}
+
+
+.printer-order h4 {
+
+  font-size: 14px;
+
+  margin-bottom: 8px;
+}
+
+
+.printer-order p {
+
+  color: var(--muted);
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   PROGRESS SECTION
+========================================= */
+
+.printer-progress {
+
+  margin-bottom: 24px;
+}
+
+
+.progress-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+
+.progress-top span {
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+.progress-top strong {
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   PRINTER DETAILS
+========================================= */
+
+.printer-details {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+
+.printer-detail-row {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+
+.printer-detail-row:last-child {
+
+  border-bottom: none;
+
+  padding-bottom: 0;
+}
+
+
+.printer-detail-row span {
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+.printer-detail-row strong {
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   PRINTER ACTIONS
+========================================= */
+
+.printer-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+}
+
+
+/* =========================================
+   WAITING QUEUE
+========================================= */
+
+.waiting-queue-card {
+
+  margin-top: 30px;
+}
+
+
+/* Waiting List */
+
+.waiting-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* Queue Item */
+
+.waiting-item {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.03);
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  transition: 0.25s ease;
+}
+
+
+.waiting-item:hover {
+
+  background: rgba(255,255,255,0.05);
+
+  border-color: rgba(79,140,255,0.22);
+}
+
+
+/* Left */
+
+.waiting-left {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+
+.waiting-left h4 {
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+
+.waiting-left p {
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+/* Middle */
+
+.waiting-middle {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+/* Right */
+
+.waiting-right {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+/* =========================================
+   MACHINE STATUS INDICATOR
+========================================= */
+
+.machine-status {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+
+.machine-dot {
+
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+
+.machine-dot.online {
+
+  background: var(--success);
+}
+
+
+.machine-dot.warning {
+
+  background: var(--warning);
+}
+
+
+.machine-dot.offline {
+
+  background: var(--danger);
+}
+
+
+/* =========================================
+   PRINTER TEMPERATURE
+========================================= */
+
+.temp-badge {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  background: rgba(239,68,68,0.08);
+
+  border: 1px solid rgba(239,68,68,0.15);
+
+  color: #fca5a5;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   UTILIZATION BAR
+========================================= */
+
+.utilization-section {
+
+  margin-top: 30px;
+}
+
+
+.utilization-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+.utilization-item {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+.utilization-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+
+.utilization-header h4 {
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+.utilization-header span {
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   PRINT FAILURE ALERT
+========================================= */
+
+.failure-alert {
+
+  margin-top: 20px;
+
+  padding: 16px;
+
+  border-radius: 14px;
+
+  background: rgba(239,68,68,0.08);
+
+  border: 1px solid rgba(239,68,68,0.18);
+
+  color: #fca5a5;
+}
+
+
+.failure-alert h4 {
+
+  margin-bottom: 8px;
+
+  font-size: 14px;
+}
+
+
+.failure-alert p {
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .printer-grid {
+
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .printer-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .printer-actions {
+
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .waiting-item {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .waiting-right {
+
+    width: 100%;
+  }
+
+  .waiting-right button {
+
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .printer-card {
+
+    padding: 18px;
+  }
+
+  .printer-order {
+
+    padding: 14px;
+  }
+
+  .printer-detail-row {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 6px;
+  }
+}

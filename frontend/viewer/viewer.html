@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Print#3D STL Viewer</title>
+
+  <link rel="stylesheet" href="./viewer.css">
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="viewer-layout">
+
+  <div class="topbar">
+
+    <label class="upload-btn">
+      Upload STL
+      <input
+        type="file"
+        id="fileInput"
+        accept=".stl"
+        hidden
+      >
+    </label>
+
+  </div>
+
+  <div id="viewer-container">
+
+    <div id="loading">
+      Loading STL...
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+
+    <h2>Model Info</h2>
+
+    <div class="info-group">
+
+      <div class="info-row">
+        <span>Width</span>
+        <span id="widthValue">0 mm</span>
+      </div>
+
+      <div class="info-row">
+        <span>Height</span>
+        <span id="heightValue">0 mm</span>
+      </div>
+
+      <div class="info-row">
+        <span>Depth</span>
+        <span id="depthValue">0 mm</span>
+      </div>
+
+      <div class="info-row">
+        <span>Triangles</span>
+        <span id="triangleValue">0</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Successful | Print#3D</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .success-container{
+      background:#111827;
+      width:100%;
+      max-width:550px;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+      animation:fadeIn 0.5s ease;
+    }
+
+    .checkmark{
+      width:100px;
+      height:100px;
+      background:#22c55e;
+      border-radius:50%;
+      margin:0 auto 25px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:50px;
+      animation:pop 0.4s ease;
+    }
+
+    h1{
+      font-size:32px;
+      margin-bottom:15px;
+    }
+
+    p{
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:10px;
+    }
+
+    .order-box{
+      margin-top:25px;
+      background:#1e293b;
+      padding:18px;
+      border-radius:12px;
+    }
+
+    .order-id{
+      color:#22c55e;
+      font-size:18px;
+      font-weight:bold;
+      word-break:break-all;
+    }
+
+    .btn-group{
+      margin-top:30px;
+      display:flex;
+      gap:15px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      padding:14px 24px;
+      border-radius:10px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .home-btn{
+      background:#22c55e;
+      color:white;
+    }
+
+    .home-btn:hover{
+      background:#16a34a;
+    }
+
+    .shop-btn{
+      border:1px solid #334155;
+      color:white;
+      background:#1e293b;
+    }
+
+    .shop-btn:hover{
+      background:#334155;
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(0);
+      }
+      to{
+        transform:scale(1);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="success-container">
+
+    <div class="checkmark">
+      ✓
+    </div>
+
+    <h1>Payment Successful</h1>
+
+    <p>
+      Thank you for your order.
+    </p>
+
+    <p>
+      Your payment has been processed successfully and your 3D printing request is now being prepared.
+    </p>
+
+    <div class="order-box">
+
+      <p>Order ID</p>
+
+      <div class="order-id" id="orderId">
+        Loading...
+      </div>
+
+    </div>
+
+    <div class="btn-group">
+
+      <a href="index.html" class="btn home-btn">
+        Back to Home
+      </a>
+
+      <a href="shop.html" class="btn shop-btn">
+        Continue Shopping
+      </a>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // ==========================
+    // GET ORDER ID FROM URL
+    // ==========================
+    const params = new URLSearchParams(window.location.search);
+
+    const orderId = params.get("order");
+
+    document.getElementById("orderId").innerText =
+      orderId || "Order Created";
+
+  </script>
+
+</body>
+</html>

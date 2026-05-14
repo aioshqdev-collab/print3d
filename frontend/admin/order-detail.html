@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Order Details | Print#3D Admin
+  </title>
+
+  <!-- Fonts -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link
+    rel="stylesheet"
+    href="./css/admin.css"
+  >
+
+  <link
+  rel="stylesheet"
+  href="./css/order-detail.css"
+/>
+
+</head>
+
+<body>
+
+  <div class="order-detail-container">
+
+  <div class="detail-header">
+
+    <h1>
+      Order Details
+    </h1>
+
+    <a
+      href="./orders.html"
+      class="back-btn"
+    >
+      ← Back
+    </a>
+
+  </div>
+
+
+
+  <!-- ORDER INFO -->
+  <div class="detail-grid">
+
+    <!-- LEFT -->
+    <div class="detail-card">
+
+      <h3>
+        Customer Information
+      </h3>
+
+      <div id="customerInfo">
+
+      </div>
+
+    </div>
+
+
+
+    <!-- RIGHT -->
+    <div class="detail-card">
+
+      <h3>
+        Manufacturing Details
+      </h3>
+
+      <div id="manufacturingInfo">
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- STL -->
+  <div class="detail-card">
+
+    <h3>
+      STL File
+    </h3>
+
+    <div id="stlInfo">
+
+    </div>
+
+  </div>
+
+
+
+  <!-- STATUS -->
+  <div class="detail-card">
+
+    <h3>
+      Production Status
+    </h3>
+
+    <div id="statusInfo">
+
+    </div>
+
+    <div class="archive-section">
+
+  <button id="archiveBtn">
+
+    Archive Order
+
+  </button>
+
+</div>
+
+  </div>
+
+</div>
+
+<script src="./js/order-detail.js"></script>
+
+</html>

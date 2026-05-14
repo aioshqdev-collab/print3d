@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Print#3D Admin Dashboard
+  </title>
+
+  <!-- Fonts -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link
+    rel="stylesheet"
+    href="./css/admin.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =========================
+       ADMIN LAYOUT
+  ========================== -->
+
+  <div class="admin-layout">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="sidebar-logo">
+
+        <h2>
+          Print#3D
+        </h2>
+
+        <p>
+          Manufacturing OS
+        </p>
+
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+
+        <a
+          href="./index.html"
+          class="nav-item active"
+        >
+          <span>📊</span>
+          Dashboard
+        </a>
+
+        <a
+          href="./orders.html"
+          class="nav-item"
+        >
+          <span>📦</span>
+          Orders
+        </a>
+
+        <a
+          href="./queue.html"
+          class="nav-item"
+        >
+          <span>🖨️</span>
+          Production Queue
+        </a>
+
+        <a
+          href="./stl-files.html"
+          class="nav-item"
+        >
+          <span>🧩</span>
+          STL Files
+        </a>
+
+        <a
+          href="./customers.html"
+          class="nav-item"
+        >
+          <span>👤</span>
+          Customers
+        </a>
+
+        <a
+          href="./analytics.html"
+          class="nav-item"
+        >
+          <span>📈</span>
+          Analytics
+        </a>
+
+        <a
+          href="./settings.html"
+          class="nav-item"
+        >
+          <span>⚙️</span>
+          Settings
+        </a>
+
+      </nav>
+
+      <!-- Bottom -->
+      <div class="sidebar-bottom">
+
+        <div class="admin-user">
+
+          <div class="avatar">
+            A
+          </div>
+
+          <div>
+
+            <h4>
+              Admin
+            </h4>
+
+            <p>
+              Production Manager
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+      <!-- =========================
+           TOPBAR
+      ========================== -->
+
+      <header class="topbar">
+
+        <div>
+
+          <h1>
+            Manufacturing Dashboard
+          </h1>
+
+          <p>
+            Monitor orders, production queue, and print operations
+          </p>
+
+        </div>
+
+        <div class="topbar-actions">
+
+          <button class="notification-btn">
+            🔔
+          </button>
+
+          <button class="primary-btn">
+            + New Order
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- =========================
+           KPI CARDS
+      ========================== -->
+
+      <section class="kpi-grid">
+
+        <!-- Total Orders -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Total Orders
+            </p>
+
+            <h2 id="totalOrders">
+              0
+            </h2>
+
+            <span class="kpi-growth positive">
+              +12% this week
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            📦
+          </div>
+
+        </div>
+
+        <!-- Revenue -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Revenue
+            </p>
+
+            <h2 id="totalRevenue">
+              ₹0
+            </h2>
+
+            <span class="kpi-growth positive">
+              +8% this month
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            💰
+          </div>
+
+        </div>
+
+        <!-- Pending -->
+<div class="kpi-card">
+
+  <div class="kpi-left">
+
+    <p class="kpi-label">
+      Pending Orders
+    </p>
+
+    <h2 id="pendingOrders">
+      0
+    </h2>
+
+    <span class="kpi-growth">
+      Awaiting production
+    </span>
+
+  </div>
+
+  <div class="kpi-icon">
+    ⏳
+  </div>
+
+</div>
+
+        <!-- Printing -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Printing Now
+            </p>
+
+            <h2 id="printingOrders">
+              0
+            </h2>
+
+            <span class="kpi-growth">
+              Active printers
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            🖨️
+          </div>
+
+        </div>
+
+        <!-- Completed -->
+        <div class="kpi-card">
+
+          <div class="kpi-left">
+
+            <p class="kpi-label">
+              Completed Today
+            </p>
+
+            <h2 id="completedOrders">
+                0
+                </h2>
+
+            <span class="kpi-growth positive">
+              Production healthy
+            </span>
+
+          </div>
+
+          <div class="kpi-icon">
+            ✅
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           DASHBOARD CONTENT
+      ========================== -->
+
+      <section class="dashboard-content">
+
+        <!-- =========================
+             RECENT ORDERS
+        ========================== -->
+
+        <div class="dashboard-card recent-orders">
+
+          <div class="card-header">
+
+            <h3>
+              Recent Orders
+            </h3>
+
+            <a href="./orders.html">
+              View All
+            </a>
+
+          </div>
+
+          <!-- Search -->
+          <div class="table-filters">
+
+            <input
+              type="text"
+              placeholder="Search orders..."
+            >
+
+            <select>
+
+              <option>
+                All Status
+              </option>
+
+              <option>
+                Pending
+              </option>
+
+              <option>
+                Processing
+              </option>
+
+              <option>
+                Printing
+              </option>
+
+              <option>
+                Completed
+              </option>
+
+              <option>
+                Shipped
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- Orders List -->
+          <div
+                class="orders-list"
+                id="recentOrdersList"
+                >
+
+                </div>
+
+        <!-- =========================
+             PRODUCTION QUEUE
+        ========================== -->
+
+        <div class="dashboard-card production-queue">
+
+          <div class="card-header">
+
+            <h3>
+              Production Queue
+            </h3>
+
+            <a href="./queue.html">
+              Open Queue
+            </a>
+
+          </div>
+
+          <!-- Queue Item -->
+          <div class="queue-item">
+
+            <div class="queue-top">
+
+              <h4>
+                Bambu X1 Carbon
+              </h4>
+
+              <span class="badge printing">
+                Printing
+              </span>
+
+            </div>
+
+            <p>
+              Order #P3D-1042
+            </p>
+
+            <div class="progress-wrapper">
+
+              <div class="progress-bar">
+
+                <div
+                  class="progress-fill"
+                  style="width: 72%;"
+                ></div>
+
+              </div>
+
+              <span>
+                72%
+              </span>
+
+            </div>
+
+            <small>
+              4h 32m remaining
+            </small>
+
+          </div>
+
+          <!-- Queue Item -->
+          <div class="queue-item">
+
+            <div class="queue-top">
+
+              <h4>
+                Creality K1 Max
+              </h4>
+
+              <span class="badge pending">
+                Queued
+              </span>
+
+            </div>
+
+            <p>
+              Order #P3D-1043
+            </p>
+
+            <div class="progress-wrapper">
+
+              <div class="progress-bar">
+
+                <div
+                  class="progress-fill"
+                  style="width: 18%;"
+                ></div>
+
+              </div>
+
+              <span>
+                18%
+              </span>
+
+            </div>
+
+            <small>
+              Waiting for printer assignment
+            </small>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =========================
+       SCRIPTS
+  ========================== -->
+
+  <script src="./js/admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Production Queue | Print#3D</title>
+<link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR (unchanged) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>Print#3D</h2>
+      <p>Production System</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="./index.html">Dashboard</a>
+      <a href="./orders.html">Orders</a>
+      <a class="active" href="./queue.html">Production Queue</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Production Queue</h1>
+        <p>Live orders from database</p>
+      </div>
+
+      <button onclick="loadQueue()" class="primary-btn">
+        Refresh
+      </button>
+    </header>
+
+    <!-- QUEUE LIST -->
+    <section class="dashboard-card">
+
+      <h3>Active Production Jobs</h3>
+
+      <div id="queueList">
+        Loading queue...
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="./js/queue.js"></script>
+
+</body>
+</html>

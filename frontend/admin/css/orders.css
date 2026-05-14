@@ -1,0 +1,505 @@
+/* =========================================
+   ORDER.CSS
+   Orders Page Styles
+========================================= */
+
+
+/* =========================================
+   ORDERS PAGE LAYOUT
+========================================= */
+
+.orders-card {
+
+  margin-top: 30px;
+}
+
+
+/* =========================================
+   ORDERS TABLE
+========================================= */
+
+.orders-table-wrapper {
+
+  width: 100%;
+
+  overflow-x: auto;
+
+  border-radius: 18px;
+}
+
+
+.orders-table {
+
+  width: 100%;
+
+  min-width: 1250px;
+
+  border-collapse: collapse;
+}
+
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+.orders-table thead {
+
+  background: rgba(255,255,255,0.03);
+}
+
+
+.orders-table th {
+
+  text-align: left;
+
+  padding: 18px 16px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+.orders-table td {
+
+  padding: 18px 16px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+
+  font-size: 14px;
+
+  vertical-align: middle;
+}
+
+
+.orders-table tbody tr {
+
+  transition: 0.25s ease;
+}
+
+
+.orders-table tbody tr:hover {
+
+  background: rgba(255,255,255,0.03);
+}
+
+
+/* =========================================
+   CUSTOMER CELL
+========================================= */
+
+.customer-cell {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.customer-cell strong {
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+.customer-cell small {
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   COLOR CELL
+========================================= */
+
+.color-cell {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.color-dot {
+
+  width: 14px;
+
+  height: 14px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   TABLE ACTIONS
+========================================= */
+
+.table-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+
+/* =========================================
+   ORDER STATUS COLORS
+========================================= */
+
+.status-processing {
+
+  color: #60a5fa;
+}
+
+
+.status-printing {
+
+  color: var(--warning);
+}
+
+
+.status-completed {
+
+  color: var(--success);
+}
+
+
+.status-cancelled {
+
+  color: var(--danger);
+}
+
+
+/* =========================================
+   FILTER SECTION
+========================================= */
+
+.filters-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 18px;
+}
+
+
+/* Search Input */
+
+.filters-grid input {
+
+  width: 100%;
+}
+
+
+/* =========================================
+   ORDER METADATA
+========================================= */
+
+.order-meta {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.order-meta strong {
+
+  font-size: 14px;
+}
+
+
+.order-meta small {
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   MATERIAL TAG
+========================================= */
+
+.material-tag {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  background: rgba(79,140,255,0.12);
+
+  border: 1px solid rgba(79,140,255,0.18);
+
+  color: #8db6ff;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PRICE CELL
+========================================= */
+
+.price-cell {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+
+/* =========================================
+   PRINTER ASSIGNMENT
+========================================= */
+
+.printer-name {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+
+.printer-dot {
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--success);
+}
+
+
+/* =========================================
+   ORDER PRIORITY
+========================================= */
+
+.priority {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.priority.high {
+
+  color: var(--danger);
+}
+
+
+.priority.medium {
+
+  color: var(--warning);
+}
+
+
+.priority.low {
+
+  color: var(--success);
+}
+
+
+/* =========================================
+   TABLE PAGINATION
+========================================= */
+
+.pagination-section {
+
+  margin-top: 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+.pagination-numbers {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.page-btn {
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  background: rgba(255,255,255,0.03);
+
+  color: var(--text);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.page-btn:hover {
+
+  background: rgba(255,255,255,0.08);
+}
+
+
+.page-btn.active {
+
+  background: var(--primary);
+
+  border-color: var(--primary);
+
+  color: white;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-orders {
+
+  padding: 80px 20px;
+
+  text-align: center;
+
+  color: var(--muted);
+}
+
+
+.empty-orders h3 {
+
+  margin-bottom: 10px;
+
+  color: var(--text);
+}
+
+
+.empty-orders p {
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+  .filters-grid {
+
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .filters-grid {
+
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-section {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .table-actions {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .orders-card {
+
+    padding: 18px;
+  }
+
+  .orders-table td,
+  .orders-table th {
+
+    padding: 14px 12px;
+  }
+
+  .page-btn {
+
+    width: 38px;
+
+    height: 38px;
+  }
+}

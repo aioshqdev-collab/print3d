@@ -1,0 +1,97 @@
+.cart-page {
+  padding: 100px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cart-title {
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #11161c;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: 0.3s ease;
+}
+
+.cart-item img {
+  width: 80px;
+  border-radius: 10px;
+}
+
+.cart-details {
+  flex: 1;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-controls button {
+  padding: 5px 10px;
+  background: #f5b21a;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: #f5b21a;
+  color: black;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #ff9900;
+  transform: scale(1.05);
+}
+
+/* Slide remove animation */
+.cart-item.removing {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.cart-total {
+  margin-top: 30px;
+  font-size: 22px;
+  text-align: right;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  background: #f5b21a;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.checkout-btn:hover {
+  background: #ff9900;
+  transform: translateY(-2px);
+}
+
+.empty-cart {
+  text-align: center;
+  color: #9aa4af;
+  margin-top: 50px;
+}
