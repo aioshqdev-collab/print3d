@@ -17,7 +17,7 @@ function goToCart() {
 
 // Fetch products from backend
 async function loadProducts() {
-  const res = await fetch("http://localhost:5000/api/products");
+  const res = await fetch("${API_BASE}/api/products");
   const products = await res.json();
 
   const grid = document.getElementById("product-grid");

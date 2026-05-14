@@ -20,7 +20,7 @@ async function loadOrders() {
     const response =
       await fetch(
 
-        "http://localhost:5000/api/admin/orders"
+        "${API_BASE}/api/admin/orders"
       );
 
     const data =

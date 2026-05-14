@@ -135,7 +135,7 @@
 </section>
 
 
-
+<script src="js/config.js"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
@@ -350,8 +350,7 @@ async function updateDeliveryEstimate() {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/payment/shipping/" + pin
-    );
+  "${API_BASE}/api/payment/shipping/" + pin);
 
     const data = await res.json();
 
@@ -456,7 +455,7 @@ async function startPayment() {
     // CREATE ORDER
     // ==========================
     const res = await fetch(
-      "http://localhost:5000/api/payment/create-order",
+      "${API_BASE}/api/payment/create-order",
       {
         method: "POST",
 
@@ -567,7 +566,7 @@ async function startPayment() {
 
           const verifyRes =
             await fetch(
-              "http://localhost:5000/api/payment/verify",
+              "${API_BASE}/api/payment/verify",
               {
 
                 method: "POST",

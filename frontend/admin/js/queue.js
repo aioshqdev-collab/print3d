@@ -3,7 +3,7 @@ async function loadQueue() {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/admin/queue"
+      "${API_BASE}/api/admin/queue"
     );
 
     const data = await res.json();

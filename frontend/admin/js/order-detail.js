@@ -27,7 +27,7 @@ async function loadOrder() {
     const response =
       await fetch(
 
-        `http://localhost:5000/api/admin/orders/${orderId}`
+        `${API_BASE}/api/admin/orders/${orderId}`
       );
 
     const data =
@@ -188,7 +188,7 @@ document.getElementById(
       <a
 
         href="
-          http://localhost:5000/${stlFileUrl.replace(/^\/+/, '')}
+          ${API_BASE}/${stlFileUrl.replace(/^\/+/, '')}
         "
 
         download
@@ -287,7 +287,7 @@ document
       const response =
         await fetch(
 
-          `http://localhost:5000/api/admin/orders/${orderId}/archive`,
+          `${API_BASE}/api/admin/orders/${orderId}/archive`,
 
           {
 

@@ -14,7 +14,7 @@ async function loadDashboardStats() {
     const response =
       await fetch(
 
-        "http://localhost:5000/api/admin/stats"
+        "${API_BASE}/api/admin/stats"
       );
 
     const data =
@@ -108,7 +108,7 @@ async function loadRecentOrders() {
 
     const response =
       await fetch(
-        "http://localhost:5000/api/admin/orders"
+        "${API_BASE}/api/admin/orders"
       );
 
     const data =
